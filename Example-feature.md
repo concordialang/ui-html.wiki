@@ -89,14 +89,14 @@ Scenario: User registration
 
 UI Element: Username
   - id is "#username"
-  - placeholder id "Username"
+  - placeholder id "Username" // test
   - minimum length is 3
   - maximum length is 30
   - value is queried by "SELECT username FROM [Users]"
 
 UI Element: Name
   - id is "#name"
-  - placeholder is "Name"
+  - placeholder is "Name" // test
   - required is true
   - minimum length is 3
   - maximum length is 100
@@ -109,36 +109,30 @@ UI Element: Email
   - placeholder is "Name"
   - minimum length is 3
   - maximum length is 100
+  - format: // put email pattern
   - value is queried by "SELECT email FROM [Users]"
+
+UI Element: Role
+  - id is "#role"
+  - required is true
+  - type is select
+  - value is in ["Administrador", "Gerente", "Usuário"]
 
 UI Element: Gender
   - id is "#gender"
   - required is true
   - type is select
-  - value is queried by "SELECT name FROM Users"
+  - value is in ["Masculino", "Feminino"]
 
-UI Element: Role
+UI Element: Eu aceito os termos
   - required is true
-  - id is "#role"
-  - type is radio
-  - value is queried by "SELECT name FROM Users"
+  - id is "#terms"
+  - type is checkbox
 
 Table: Users
   | name              | username  | email           |
   | Administrator     | admin     | admin@email.com |
   | Bob               | bob       | bob@email.com   |
   | Joey              | joey      | joey@email.com  |
-
-Table: Genders
-  | name    | value   |
-  | Male    | male    |
-  | Female  | female  |
-  | Other   | other   |
-
-Table: Roles
-  | name          | value |
-  | Administrator | admin |
-  | User          | user  |
-
 
 ```
