@@ -75,7 +75,7 @@
 ```
 Feature: Add new user
 
-Scenario: User registration
+Scenario: User registration 
 
   Variant: Full user registration
     Given that I am on "http://localhost:8080"
